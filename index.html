@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新教育++ · 查成绩，不该这么慢</title>
+<meta name="description" content="新教育++ 是轻量、快速的非官方新教育学生端：2.01 秒启动，全班同学成绩、班级/年段排名、单科报告、逐题分析与学习诊断集中看。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap">
+<style>
+  :root{--ink:#101426;--sub:#5b6178;--line:#e6e8f0;--bg:#f7f8fc;--card:#fff;--brand:#5b5bf0;--brand2:#8b5cf6;--cyan:#00b8d9;--green:#0fba81;--amber:#ff9f0a;--shadow:0 18px 50px rgba(24,28,64,.10)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .num{font-family:"Outfit","Noto Sans SC",sans-serif}
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,248,252,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(230,232,240,.8)}
+  .nav-in{height:66px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.02em}
+  .brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-family:"Outfit",sans-serif;font-weight:800;font-size:20px;box-shadow:0 8px 18px rgba(91,91,240,.28)}
+  .brand em{font-style:normal;color:var(--brand)}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500;color:var(--sub)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff !important;font-weight:600;font-size:13px}
+  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
+  .hero{padding:64px 0 56px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;width:720px;height:720px;right:-240px;top:-300px;background:radial-gradient(circle,rgba(124,92,246,.18),rgba(0,184,217,.08) 42%,transparent 68%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--sub);box-shadow:0 4px 14px rgba(24,28,64,.04)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(15,186,129,.15)}
+  h1{font-size:clamp(40px,5.4vw,66px);line-height:1.08;letter-spacing:-.045em;font-weight:900;margin:20px 0 18px}
+  h1 span{background:linear-gradient(120deg,var(--brand),var(--brand2) 58%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-lead{font-size:17px;color:var(--sub);max-width:560px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:700;font-size:15px;transition:transform .18s ease,box-shadow .18s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 12px 28px rgba(91,91,240,.28)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 18px rgba(24,28,64,.05)}
+  .hero-trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;font-size:13px;color:var(--sub)}
+  .hero-trust b{color:var(--ink)}
+  .stage{position:relative;display:flex;justify-content:center;padding:14px 0}
+  .stage-glow{position:absolute;inset:8% 4%;background:linear-gradient(135deg,rgba(91,91,240,.18),rgba(0,184,217,.14));filter:blur(42px);border-radius:50%}
+  .phone{position:relative;width:292px;border-radius:42px;background:#12152a;padding:10px;box-shadow:0 34px 80px rgba(20,24,60,.28);transform:rotate(2.5deg)}
+  .phone:after{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:78px;height:20px;border-radius:999px;background:#12152a;z-index:2}
+  .screen{border-radius:33px;background:linear-gradient(180deg,#f3f4ff 0%,#fbfbff 42%,#f7f8fc 100%);overflow:hidden;padding:36px 14px 14px;min-height:536px}
+  .app-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--sub);padding:0 4px 10px}
+  .app-title{font-size:13px;font-weight:800;color:var(--ink)}
+  .hero-card{background:linear-gradient(140deg,#5b5bf0,#7c5cff 55%,#9b7bff);border-radius:22px;padding:16px;color:#fff;box-shadow:0 14px 26px rgba(91,91,240,.28)}
+  .hc-label{font-size:10px;opacity:.8;letter-spacing:.06em}
+  .hc-score{font-family:"Outfit",sans-serif;font-size:42px;font-weight:800;line-height:1.08;margin-top:3px}
+  .hc-score small{font-size:15px;font-weight:600;opacity:.72}
+  .hc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+  .hc-cell{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:7px 8px}
+  .hc-cell i{display:block;font-style:normal;font-size:9px;opacity:.75}
+  .hc-cell b{font-family:"Outfit",sans-serif;font-size:16px;font-weight:700}
+  .mini-block{margin-top:11px;background:#fff;border:1px solid #eceef7;border-radius:16px;padding:11px 12px;box-shadow:0 6px 16px rgba(24,28,64,.04)}
+  .mini-h{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;margin-bottom:8px}
+  .mini-h span{font-size:9px;color:var(--brand);font-weight:600}
+  .bar-row{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:9.5px;color:var(--sub)}
+  .bar-row .nm{width:28px;color:var(--ink);font-weight:600}
+  .bar{flex:1;height:6px;border-radius:99px;background:#eceef7;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+  .bar-row .sc{width:34px;text-align:right;font-family:"Outfit",sans-serif;color:var(--ink);font-weight:600}
+  .rank-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eceef7;font-size:10px}
+  .rank-row:last-child{border:0;padding-bottom:0}
+  .rk{display:flex;align-items:center;gap:7px}
+  .rk b{width:18px;height:18px;border-radius:6px;background:#f0f1fa;display:grid;place-items:center;font-family:"Outfit",sans-serif;font-size:9px;color:var(--sub)}
+  .rank-row.me{background:#f1f0ff;margin:0 -6px;padding:6px;border-radius:9px;border:0}
+  .rank-row.me .rk b{background:var(--brand);color:#fff}
+  .floating{position:absolute;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px 13px;box-shadow:var(--shadow);font-size:12px;line-height:1.35}
+  .fl-big{font-family:"Outfit",sans-serif;font-size:21px;font-weight:800;color:var(--brand)}
+  .fl-one{left:-8px;top:56px;transform:rotate(-5deg)}
+  .fl-two{right:-18px;bottom:58px;transform:rotate(4deg)}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:30px}.fl-one{left:2vw}.fl-two{right:2vw}}
+  section{padding:76px 0}
+  .sec-head{max-width:700px;margin-bottom:34px}
+  .kicker{font-family:"Outfit",sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+  h2{font-size:clamp(30px,4vw,46px);line-height:1.14;letter-spacing:-.035em;font-weight:900;margin:8px 0 12px}
+  .sec-head p{color:var(--sub);font-size:16px}
+  .speed{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .speed-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:center}
+  .big-stat{background:linear-gradient(140deg,#101426,#20264e);border-radius:26px;padding:30px;color:#fff;box-shadow:var(--shadow)}
+  .big-stat .bs-num{font-family:"Outfit",sans-serif;font-size:78px;font-weight:800;line-height:1;letter-spacing:-.04em}
+  .big-stat .bs-num small{font-size:26px;font-weight:600;opacity:.8}
+  .big-stat .bs-cap{margin-top:8px;color:rgba(255,255,255,.7);font-size:14px}
+  .big-stat .bs-vs{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.66)}
+  .big-stat .bs-vs b{font-family:"Outfit",sans-serif;color:#fff;font-size:18px}
+  .big-stat .bs-tag{display:inline-block;margin-left:auto;padding:5px 10px;border-radius:99px;background:rgba(15,186,129,.18);color:#7dffd2;font-size:12px;font-weight:700}
+  .bench{display:grid;gap:16px}
+  .bench-row{background:#f7f8fc;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+  .bench-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px;font-weight:600}
+  .bench-top span:last-child{font-family:"Outfit",sans-serif;color:var(--sub);font-size:13px}
+  .bench-top span b{color:var(--ink);font-size:17px}
+  .track{height:10px;border-radius:99px;background:#e9ebf4;margin-top:10px;overflow:hidden}
+  .track i{display:block;height:100%;border-radius:99px;background:#c9ccdc}
+  .track.new{margin-top:7px}
+  .track.new i{background:linear-gradient(90deg,var(--brand),var(--brand2))}
+  .bench-note{font-size:12px;color:var(--sub);margin-top:14px;line-height:1.6}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .2s ease,box-shadow .2s ease}
+  .feat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .feat-ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:16px}
+  .c1{background:#eef0ff;color:var(--brand)}.c2{background:#e8f8ff;color:#0092b3}.c3{background:#eafaf4;color:var(--green)}.c4{background:#fff4e5;color:#d97706}.c5{background:#f5edff;color:#7c3aed}.c6{background:#ffeef0;color:#e0445a}
+  .feat h3{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:7px}
+  .feat p{font-size:14px;color:var(--sub)}
+  .feat .tag{display:inline-block;margin-bottom:10px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#f6edff;color:#7c3aed}
+  @media(max-width:900px){.feat-grid{grid-template-columns:1fr 1fr}.speed-grid{grid-template-columns:1fr}}
+  @media(max-width:600px){.feat-grid{grid-template-columns:1fr}}
+  .download{background:linear-gradient(180deg,#101426 0%,#171c38 100%);color:#fff;position:relative;overflow:hidden}
+  .download:before{content:"";position:absolute;width:600px;height:600px;left:-180px;bottom:-280px;background:radial-gradient(circle,rgba(124,92,246,.25),transparent 68%)}
+  .download .kicker{color:#a5a3ff}
+  .download .sec-head p{color:rgba(255,255,255,.62)}
+  .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative}
+  .dl-card{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:28px;backdrop-filter:blur(8px)}
+  .dl-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .dl-name{display:flex;align-items:center;gap:12px}
+  .dl-logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:"Outfit",sans-serif;font-weight:800;font-size:24px}
+  .dl-logo.p{background:linear-gradient(135deg,#5b5bf0,#9b7bff)}
+  .dl-logo.w{background:linear-gradient(135deg,#00b8d9,#5b5bf0)}
+  .dl-name h3{font-size:21px;font-weight:800}
+  .dl-name p{font-size:12.5px;color:rgba(255,255,255,.55)}
+  .badge{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(15,186,129,.16);color:#7dffd2}
+  .badge.soon{background:rgba(255,159,10,.15);color:#ffc766}
+  .dl-desc{color:rgba(255,255,255,.68);font-size:14px;margin:18px 0 16px;min-height:44px}
+  .dl-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .dl-meta span{font-size:12px;color:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 9px}
+  .dl-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .dl-actions .btn{padding:12px 18px;font-size:14px}
+  .btn-light{background:#fff;color:var(--ink)}
+  .btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22)}
+  .btn-disabled{background:rgba(255,255,255,.12);color:rgba(255,255,255,.55);cursor:not-allowed;box-shadow:none}
+  .btn-disabled:hover{transform:none}
+  .dl-foot{margin-top:16px;font-size:12px;color:rgba(255,255,255,.45);line-height:1.6}
+  @media(max-width:760px){.dl-grid{grid-template-columns:1fr}}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+  .panel h3{font-size:20px;font-weight:800;margin-bottom:8px}
+  .panel p{color:var(--sub);font-size:14px}
+  .repo{margin-top:16px;background:#f7f8fc;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:"Outfit","Noto Sans SC",sans-serif;font-weight:600;font-size:14px}
+  .repo a{color:var(--brand);white-space:nowrap}
+  .faq-item{padding:14px 0;border-bottom:1px solid var(--line)}
+  .faq-item:first-child{padding-top:0}
+  .faq-item:last-child{border:0;padding-bottom:0}
+  .faq-item b{display:block;font-size:15px;margin-bottom:4px}
+  .faq-item p{font-size:13.5px;line-height:1.65}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+  footer{padding:34px 0 44px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub)}
+  .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+  .foot-links{display:flex;flex-wrap:wrap;gap:18px}
+  .foot-links a:hover{color:var(--ink)}
+  .disclaimer{max-width:1120px;margin:16px auto 0;padding:0 24px;font-size:12px;color:#8b90a3;line-height:1.7}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="brand-mark">+</span>新教育<em>++</em></a>
+    <div class="nav-links">
+      <a href="#speed">速度实测</a><a href="#features">功能亮点</a><a href="#download">下载</a><a href="#source">开源</a><a class="nav-cta" href="#download">立即下载</a>
+    </div>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>非官方学生端 · 手机版 v2.0.3 · 手表版 v2.0.4</div>
+      <h1>查成绩，<br>不该<span>这么慢。</span></h1>
+      <p class="hero-lead">新教育++ 是给学生用的轻量非官方客户端。启动 2.01 秒，关闭动画时切换页面几乎无延迟；原版看不到的全班同学成绩、班级 / 年段排名、单科报告和逐题分析，这里集中看清楚。</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#download">下载新教育++</a><a class="btn btn-ghost" href="https://github.com/x-zh666/xinjiaoyu-plus" target="_blank" rel="noopener">查看 GitHub 源码</a></div>
+      <div class="hero-trust"><span><b>2.01s</b> 启动</span><span><b>≈0s</b> 关闭动画的页面切换</span><span><b>仅 130KB</b> 安装包</span><span><b>无服务器</b> 数据只存本机</span></div>
+    </div>
+    <div class="stage">
+      <div class="stage-glow"></div>
+      <div class="phone"><div class="screen">
+        <div class="app-top"><span>9:41</span><span class="app-title">新教育++</span><span>5G ▮</span></div>
+        <div class="hero-card"><div class="hc-label">最近一次考试 · 总分</div><div class="hc-score">612<small> / 750</small></div><div class="hc-grid"><div class="hc-cell"><i>班级排名</i><b>#8</b></div><div class="hc-cell"><i>年段排名</i><b>#56</b></div><div class="hc-cell"><i>超越</i><b>88%</b></div></div></div>
+        <div class="mini-block"><div class="mini-h">各科成绩 <span>查看报告 →</span></div><div class="bar-row"><span class="nm">语文</span><span class="bar"><i style="width:82%"></i></span><span class="sc">105</span></div><div class="bar-row"><span class="nm">数学</span><span class="bar"><i style="width:90%"></i></span><span class="sc">129</span></div><div class="bar-row"><span class="nm">英语</span><span class="bar"><i style="width:86%"></i></span><span class="sc">118</span></div><div class="bar-row"><span class="nm">物理</span><span class="bar"><i style="width:88%"></i></span><span class="sc">83</span></div></div>
+        <div class="mini-block"><div class="mini-h">本班作业成绩 <span>全班 42 人</span></div><div class="rank-row me"><span class="rk"><b>6</b>我（高亮）</span><span class="num">86 / 100</span></div><div class="rank-row"><span class="rk"><b>7</b>同学 A</span><span class="num">84 / 100</span></div><div class="rank-row"><span class="rk"><b>8</b>同学 B</span><span class="num">81 / 100</span></div></div>
+      </div></div>
+      <div class="floating fl-one"><div class="fl-big">2.01s</div>冷启动到可用</div>
+      <div class="floating fl-two"><div class="fl-big">≈ 0s</div>关闭动画时切页</div>
+    </div>
+  </div>
+</header>
+<section class="speed" id="speed">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">Speed Test</div><h2>官方手机端 vs 新教育++</h2><p>同一台手机上实际用下来的平均耗时。新教育++ 的优势很直接：不用等转圈，也不用来回找入口。</p></div>
+    <div class="speed-grid">
+      <div class="big-stat"><div class="bs-num">2.01<small>s</small></div><div class="bs-cap">新教育++ 启动到可用</div><div class="bs-vs"><span>官方手机端 <b>12.72s</b></span><span class="bs-tag">快 6 倍以上</span></div></div>
+      <div class="bench">
+        <div class="bench-row"><div class="bench-top"><span>启动到可用</span><span>官方 <b>12.72s</b> · ++ <b>2.01s</b></span></div><div class="track"><i style="width:100%"></i></div><div class="track new"><i style="width:15.8%"></i></div></div>
+        <div class="bench-row"><div class="bench-top"><span>从查看作业切换到考试</span><span>官方 <b>3.60s</b> · ++ <b>≈0s</b></span></div><div class="track"><i style="width:55%"></i></div><div class="track new"><i style="width:2%"></i></div></div>
+        <div class="bench-row"><div class="bench-top"><span>点击进入作业详情</span><span>官方 <b>5.47s</b> · ++ <b>≈0s</b></span></div><div class="track"><i style="width:83.5%"></i></div><div class="track new"><i style="width:2%"></i></div></div>
+        <div class="bench-row"><div class="bench-top"><span>点击进入考试详情</span><span>官方 <b>6.55s</b> · ++ <b>≈0s</b></span></div><div class="track"><i style="width:100%"></i></div><div class="track new"><i style="width:2%"></i></div></div>
+        <p class="bench-note">注：官方耗时为新教育官方手机端平均时长；新教育++ 的“≈0s”指关闭系统 / 应用动画时的页面切换表现，首次加载数据仍受网络和账号数据量影响，实际体验会有差异。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">What's Inside</div><h2>不只是把官方界面搬过来</h2><p>原版学生端没有集中提供的功能，这里一次给全。所有数据都来自本人账号可访问的网页端接口，不绕过权限、不破解账号。</p></div>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-ico c1">👥</div><span class="tag">原版看不到</span><h3>全班同学成绩</h3><p>本班作业成绩一目了然：同学总分榜、名次段、分数段分布、班级平均和分差，自己的名字会高亮。</p></div>
+      <div class="feat"><div class="feat-ico c2">📊</div><span class="tag">排名看得见</span><h3>班级 / 年段排名</h3><p>总分和单科排名、超越比例、前 10% / 25% / 50% 排名段、同分人数、距上一名差几分，还有班级分数段分布。</p></div>
+      <div class="feat"><div class="feat-ico c3">🧩</div><span class="tag">逐题拆解</span><h3>单科报告与逐题</h3><p>题型得分、失分题和正确答案、拉分 / 领先题、四分位定位、每题班均差、班级 / 年段得分率，原卷支持缩放。</p></div>
+      <div class="feat"><div class="feat-ico c4">📈</div><span class="tag">看得更远</span><h3>学习诊断与趋势</h3><p>多次考试的得分率 / 排名走势、各科强弱雷达、目标分与名次估算、历次考试记录与成绩变化标记。</p></div>
+      <div class="feat"><div class="feat-ico c5">⚡</div><span class="tag">更快更省心</span><h3>作业与日常体验</h3><p>作业筛选与搜索、原卷查看、新成绩提醒、应用锁、桌面小组件、深色模式、三档字号、成绩单长图和 CSV 导出。</p></div>
+      <div class="feat"><div class="feat-ico c6">⌚</div><span class="tag">没有 WebView 也能用</span><h3>新教育+ 手表版</h3><p>专为没有 WebView 的安卓手表做的纯原生版本。查成绩、排名、作业、单科报告、学习诊断，小屏也能完整用。</p></div>
+    </div>
+  </div>
+</section>
+<section class="download" id="download">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">Download</div><h2>选一个版本，直接下载</h2><p>安装包直接放在 GitHub 仓库，点击按钮走 GitHub 原始文件直链下载，不经过第三方网盘。</p></div>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <div class="dl-head"><div class="dl-name"><div class="dl-logo p">++</div><div><h3>新教育++</h3><p>手机版 · Android</p></div></div><span class="badge">v2.0.3 最新</span></div>
+        <p class="dl-desc">轻量、快速的手机客户端。启动 2.01s，关闭动画时切页几乎无延迟，完整功能都在这里。</p>
+        <div class="dl-meta"><span>Android 8.0+</span><span>约 130 KB</span><span>versionCode 24</span><span>数据只存本机</span></div>
+        <div class="dl-actions"><a class="btn btn-light" href="https://github.com/x-zh666/xinjiaoyu-plus/raw/main/apk/xinjiaoyu-plus-v2.0.3.apk" target="_blank" rel="noopener">下载手机版 APK</a><a class="btn btn-outline" href="https://github.com/x-zh666/xinjiaoyu-plus" target="_blank" rel="noopener">手机端源码</a></div>
+        <div class="dl-foot">首次安装需允许浏览器“安装未知应用”。签名一致时可直接覆盖升级，数据不会丢。</div>
+      </div>
+      <div class="dl-card">
+        <div class="dl-head"><div class="dl-name"><div class="dl-logo w">+</div><div><h3>新教育+</h3><p>手表版 · Android 手表</p></div></div><span class="badge soon">v2.0.4 · 即将开源</span></div>
+        <p class="dl-desc">纯原生 View 适配没有 WebView 的安卓手表，自带屏幕键盘，手表上也能查成绩、排名、作业和诊断。</p>
+        <div class="dl-meta"><span>Android 8.0+</span><span>约 128 KB</span><span>versionCode 10</span><span>纯原生 View</span></div>
+        <div class="dl-actions"><button class="btn btn-disabled" disabled>开源后开放下载</button><a class="btn btn-outline" href="https://github.com/x-zh666" target="_blank" rel="noopener">关注 GitHub</a></div>
+        <div class="dl-foot">手表端源码和安装包正在整理，开源后会放在 GitHub 仓库，下载按钮会自动接到直链。</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="source">
+  <div class="wrap split">
+    <div class="panel"><h3>开源与隐私</h3><p>手机端源码已公开在 GitHub，使用纯原生 WebView + Java 桥实现，没有第三方框架、没有广告和统计 SDK，也没有后端服务器。</p><div class="repo"><span>x-zh666 / xinjiaoyu-plus</span><a href="https://github.com/x-zh666/xinjiaoyu-plus" target="_blank" rel="noopener">打开仓库 →</a></div><p style="margin-top:14px;font-size:13px">账号密码、令牌和查询缓存只保存在本机；退出登录或卸载会清除。手表端仓库将在整理完成后公开。</p></div>
+    <div class="panel"><h3>常见问题</h3>
+      <div class="faq-item"><b>这是官方应用吗？</b><p>不是。新教育++ / 新教育+ 是学生自制的非官方第三方客户端，与“新教育”官方无关，所有数据以学校官方公布为准。</p></div>
+      <div class="faq-item"><b>为什么能看全班同学成绩？</b><p>本班作业成绩来自本人账号可访问的网页端作业报告接口，只在本机展示，不上传、不缓存，不绕过账号权限。</p></div>
+      <div class="faq-item"><b>安装或更新有问题怎么办？</b><p>加入开发者 QQ 群 1141665008 反馈，群里不收费、不卖资料、不提供代查，也请不要发广告。</p></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap foot-in"><div>© 2027 新教育++ · 非官方学生端</div><div class="foot-links"><a href="#features">功能</a><a href="#download">下载</a><a href="https://github.com/x-zh666/xinjiaoyu-plus" target="_blank" rel="noopener">GitHub</a><a href="https://qm.qq.com/q/1141665008" target="_blank" rel="noopener">QQ 群 1141665008</a></div></div>
+  <div class="disclaimer">免责声明：本应用为个人学习交流作品，与“新教育”平台及其运营方、学校、老师没有任何关联，未获其授权、认可或赞助。数据来自当前登录账号本人可查询的网页端接口，仅供学习参考，可能存在延迟或误差，一切以学校官方公布为准。</div>
+</footer>
+</body>
+</html>
